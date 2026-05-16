@@ -1,0 +1,7 @@
+
+# Local development workspace / AI workspace
+.dev/
+.development/
+playwright-report/
+test-results/
+blob-report/
