@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Snake</h1>
+        <div class="game-wrapper">
+            <div id="score-container">Score: <span id="score">0</span></div>
+            <div class="canvas-container">
+                <canvas id="game" width="400" height="400"></canvas>
+                <div id="overlay" class="hidden">
+                    <div class="overlay-content">
+                        <h2>Game Over!</h2>
+                        <p>Press 'R' or click Restart to play again.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="controls">
+                <button id="btn-pause">Pause</button>
+                <button id="btn-restart">Restart</button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="./src/ui.js"></script>
+</body>
+</html>

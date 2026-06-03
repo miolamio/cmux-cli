@@ -1,0 +1,10 @@
+{
+  "worker_id": "fixture-worker",
+  "agent": "shell",
+  "status": "success",
+  "summary": "Fixture result for validating the worker contract.",
+  "changes": [],
+  "evidence": [{"kind": "command", "value": "true", "note": "fixture"}],
+  "risks": [],
+  "next_steps": []
+}

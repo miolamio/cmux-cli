@@ -1,0 +1,6 @@
+# Claude Code permission/tool dialogs.
+# Pattern is grep -E. Columns: name<TAB>pattern<TAB>kind<TAB>value<TAB>cooldown<TAB>reason
+bash-perm-always	Yes, and don.t ask again	text	2	30	Claude permission prompt: accept always (option 2)
+read-perm-session	Yes, allow .{1,100}during this session	text	2	30	Claude permission dialog (session-scoped variant, any verb): accept (option 2)
+plan-mode-exit	Plan mode is on.*shift\+tab to disable	key	shift+tab	60	Claude plan mode: exit so worker can execute
+trust-folder-yes	Do you trust this folder|Do you trust the files in this folder	text	1	120	Claude trust-folder prompt: yes

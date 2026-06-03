@@ -5,3 +5,20 @@
 playwright-report/
 test-results/
 blob-report/
+
+# Orchestrator runtime artifacts (per-run worker dirs, prompts, result.json, manifests)
+/.cmux-orchestrator/
+
+# Per-host local settings (Claude Code / Codex) and leaked worker result files
+**/.claude/settings.local.json
+.w*-result.json
+
+# Python bytecode (validate-contract.py etc.)
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# OS / editor cruft
+.DS_Store

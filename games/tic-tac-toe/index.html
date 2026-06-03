@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Tic-Tac-Toe</h1>
+
+        <section id="start-screen" class="screen">
+            <h2>Choose mode</h2>
+            <form id="mode-form" class="mode-options">
+                <label class="mode-option">
+                    <input type="radio" name="mode" value="pvp" checked>
+                    <span>Two players</span>
+                </label>
+                <label class="mode-option">
+                    <input type="radio" name="mode" value="cpu">
+                    <span>vs Computer</span>
+                </label>
+            </form>
+            <button id="btn-start" type="button">Start</button>
+        </section>
+
+        <section id="game-screen" class="screen hidden">
+            <div id="status" class="status">X to move</div>
+            <div id="board" class="board" role="grid" aria-label="Tic-tac-toe board">
+                <button class="cell" type="button" data-index="0" aria-label="Cell 1"></button>
+                <button class="cell" type="button" data-index="1" aria-label="Cell 2"></button>
+                <button class="cell" type="button" data-index="2" aria-label="Cell 3"></button>
+                <button class="cell" type="button" data-index="3" aria-label="Cell 4"></button>
+                <button class="cell" type="button" data-index="4" aria-label="Cell 5"></button>
+                <button class="cell" type="button" data-index="5" aria-label="Cell 6"></button>
+                <button class="cell" type="button" data-index="6" aria-label="Cell 7"></button>
+                <button class="cell" type="button" data-index="7" aria-label="Cell 8"></button>
+                <button class="cell" type="button" data-index="8" aria-label="Cell 9"></button>
+            </div>
+            <div class="controls">
+                <button id="btn-restart" type="button">Restart</button>
+            </div>
+        </section>
+    </div>
+    <script type="module" src="./src/ui.js"></script>
+</body>
+</html>

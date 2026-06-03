@@ -1,0 +1,6 @@
+# Codex CLI permission dialogs. In approval_policy=never these should not
+# appear; profiles below are a defensive fallback.
+# Columns: name<TAB>pattern<TAB>kind<TAB>value<TAB>cooldown<TAB>reason
+approve-command	Allow command\? *\[y/N\]	text	y	30	Codex approve command: yes
+approve-always	Allow .* always\? *\[y/N\]	text	y	60	Codex approve always: yes
+trust-folder	trust the (files|contents) (in|of) this (folder|directory)	text	1	120	Codex trust prompt: yes
