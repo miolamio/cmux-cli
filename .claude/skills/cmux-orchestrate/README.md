@@ -74,6 +74,8 @@ Then invoke:
 
 The orchestration skill will use `cmux-cli` as the command reference and will launch workers as cmux splits by default.
 
+Ready-to-adapt task prompts live in [`examples/`](examples/).
+
 ## Launch top-level orchestrator directly
 
 ```bash
