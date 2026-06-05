@@ -1,0 +1,3 @@
+# Shell workers — no permission dialogs expected. File exists so the watcher
+# can run --auto-answer without warnings for shell agents.
+# Columns: name<TAB>pattern<TAB>kind<TAB>value<TAB>cooldown<TAB>reason

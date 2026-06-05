@@ -1,0 +1,4 @@
+# OpenCode TUI permission dialogs. Add rows as patterns are observed; the file
+# being present (even if rule-free) prevents the watcher from logging
+# "profile missing" noise for opencode.
+# Columns: name<TAB>pattern<TAB>kind<TAB>value<TAB>cooldown<TAB>reason

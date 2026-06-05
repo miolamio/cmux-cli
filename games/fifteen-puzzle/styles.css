@@ -1,0 +1,196 @@
+:root {
+    --bg-color: #151711;
+    --panel-color: #22261b;
+    --text-color: #f4f0e6;
+    --muted-color: #b8b09c;
+    --accent-color: #d89a32;
+    --accent-hover: #e7ad4c;
+    --tile-color: #3f6f64;
+    --tile-hover: #4d8175;
+    --tile-text: #fff8ec;
+    --empty-color: #11140e;
+    --ring-color: #f6d77f;
+    --board-size: min(90vmin, 480px);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(216, 154, 50, 0.16), transparent 34rem),
+        var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 720px;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    margin: 0 0 18px;
+    font-size: clamp(2rem, 7vw, 4rem);
+    font-weight: 300;
+    letter-spacing: 0;
+}
+
+.game-shell {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+}
+
+.status-bar {
+    width: min(var(--board-size), 100%);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.stat {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid rgba(244, 240, 230, 0.14);
+    background-color: var(--panel-color);
+    border-radius: 6px;
+}
+
+.stat-label,
+.stat-value {
+    display: block;
+}
+
+.stat-label {
+    color: var(--muted-color);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.stat-value {
+    margin-top: 2px;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    font-weight: 700;
+}
+
+.board {
+    width: var(--board-size);
+    height: var(--board-size);
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: clamp(6px, 1.5vmin, 10px);
+    padding: clamp(8px, 2vmin, 14px);
+    background-color: #0d100b;
+    border: 1px solid rgba(244, 240, 230, 0.16);
+    border-radius: 8px;
+    box-shadow: 0 22px 52px rgba(0, 0, 0, 0.32);
+}
+
+.tile {
+    appearance: none;
+    border: 0;
+    border-radius: 6px;
+    background: linear-gradient(145deg, var(--tile-hover), var(--tile-color));
+    color: var(--tile-text);
+    font-size: clamp(1.35rem, 7vmin, 3rem);
+    font-weight: 800;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 0;
+    transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.tile:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.24);
+}
+
+.tile:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--ring-color);
+    outline-offset: 3px;
+}
+
+.tile.empty {
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--empty-color),
+        var(--empty-color) 8px,
+        #171b12 8px,
+        #171b12 16px
+    );
+    cursor: default;
+    box-shadow: inset 0 0 0 1px rgba(244, 240, 230, 0.08);
+}
+
+.tile:disabled {
+    cursor: default;
+}
+
+.controls {
+    width: min(var(--board-size), 100%);
+}
+
+#shuffle {
+    width: 100%;
+    border: 0;
+    border-radius: 6px;
+    padding: 13px 18px;
+    background-color: var(--accent-color);
+    color: #1c1306;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+#shuffle:hover {
+    background-color: var(--accent-hover);
+}
+
+#shuffle:active {
+    transform: translateY(1px);
+}
+
+.solved-banner {
+    width: min(var(--board-size), 100%);
+    padding: 14px 16px;
+    border-radius: 6px;
+    background-color: #f6d77f;
+    color: #211704;
+    font-size: clamp(1rem, 3.5vw, 1.25rem);
+    font-weight: 800;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+}
+
+.solved-banner[hidden] {
+    display: none;
+}
+
+@media (max-width: 420px) {
+    .container {
+        padding: 14px;
+    }
+
+    .status-bar {
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 10px 8px;
+    }
+}

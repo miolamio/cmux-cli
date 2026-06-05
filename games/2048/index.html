@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2048</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="src/ui.js"></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-header">
+        <h1>2048</h1>
+        <div class="scoreboard" aria-label="Game scores">
+          <div class="score-card">
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="score-card">
+            <span>Best</span>
+            <strong id="best">0</strong>
+          </div>
+        </div>
+        <button class="new-game" type="button" id="new-game" aria-label="Start a new game">New Game</button>
+      </header>
+
+      <section class="board-wrap" aria-label="2048 game">
+        <section class="board" id="board" tabindex="0" role="grid" aria-label="2048 board"></section>
+
+        <div class="overlay hidden" id="win-overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+          <div class="overlay-panel">
+            <h2 id="win-title">You win!</h2>
+            <button type="button" id="keep-going" aria-label="Keep playing after winning">Keep going</button>
+          </div>
+        </div>
+
+        <div class="overlay hidden" id="game-over-overlay" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+          <div class="overlay-panel">
+            <h2 id="game-over-title">Game over</h2>
+            <button type="button" id="overlay-new-game" aria-label="Start a new game">New game</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="hint">Use arrow keys, WASD, or swipe the board.</p>
+      <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+    </main>
+  </body>
+</html>

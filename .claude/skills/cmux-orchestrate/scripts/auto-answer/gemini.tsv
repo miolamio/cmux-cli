@@ -1,0 +1,5 @@
+# Gemini CLI permission/trust dialogs.
+# Columns: name<TAB>pattern<TAB>kind<TAB>value<TAB>cooldown<TAB>reason
+trust-folder	Do you trust the files in this folder	text	1	120	Gemini trust-folder prompt: yes (option 1)
+trust-folder-alt	trust this folder\?	text	1	120	Gemini trust-folder (variant phrasing)
+approve-tool	Allow this tool to run\?|\[y/n/a\]	text	a	30	Gemini tool approval: always allow

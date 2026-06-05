@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 Puzzle</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container" aria-labelledby="page-title">
+        <h1 id="page-title">15 Puzzle</h1>
+
+        <section class="game-shell" aria-label="15 Puzzle game">
+            <div class="status-bar" aria-label="Game status">
+                <p class="stat">
+                    <span class="stat-label">Moves</span>
+                    <span id="moves" class="stat-value" aria-live="polite">0</span>
+                </p>
+                <p class="stat">
+                    <span class="stat-label">Time</span>
+                    <span id="timer" class="stat-value" aria-live="polite">0:00</span>
+                </p>
+            </div>
+
+            <div id="solved-banner" class="solved-banner" role="status" aria-live="polite" hidden></div>
+
+            <div id="board" class="board" aria-label="15 Puzzle board"></div>
+
+            <div class="controls">
+                <button id="shuffle" type="button" aria-label="Shuffle and start a new game">
+                    Shuffle / New Game
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="./src/ui.js"></script>
+</body>
+</html>

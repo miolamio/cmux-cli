@@ -1,0 +1,4 @@
+# Qwen Code permission/trust dialogs. Mirrors Gemini's TUI closely.
+# Columns: name<TAB>pattern<TAB>kind<TAB>value<TAB>cooldown<TAB>reason
+trust-folder	Do you trust the files in this folder|trust this folder\?	text	1	120	Qwen trust-folder prompt: yes (option 1)
+approve-tool	Allow this tool to run\?|\[y/n/a\]	text	a	30	Qwen tool approval: always allow
