@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   X,
   O,
+  LINES,
   createGame,
   move,
   winner,
@@ -90,11 +91,25 @@ for (const line of WIN_LINES) {
 
     assert.equal(g.winner, X);
     assert.equal(winner(g), X);
+    assert.deepEqual(g.winningLine, line);
     assert.equal(isTerminal(g), true);
     assert.equal(isDraw(g), false);
     assert.deepEqual(legalMoves(g), []);
   });
 }
+
+test("LINES exposes the eight winning triples, deeply frozen", () => {
+  assert.deepEqual([...LINES], WIN_LINES);
+  assert.equal(Object.isFrozen(LINES), true);
+  for (const line of LINES) {
+    assert.equal(Object.isFrozen(line), true);
+  }
+});
+
+test("winningLine is null while no line is complete", () => {
+  assert.equal(createGame().winningLine, null);
+  assert.equal(move(createGame(), 4).winningLine, null);
+});
 
 test("draw detection on a full board with no winner", () => {
   // Sequence yielding a full board with no 3-in-a-row:
@@ -107,6 +122,7 @@ test("draw detection on a full board with no winner", () => {
     g = move(g, i);
   }
   assert.equal(g.winner, null);
+  assert.equal(g.winningLine, null);
   assert.equal(g.isDraw, true);
   assert.equal(isDraw(g), true);
   assert.equal(isTerminal(g), true);

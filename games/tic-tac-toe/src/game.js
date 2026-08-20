@@ -8,6 +8,7 @@
  * @property {Cell[]} board       Length-9 array, row-major (0=top-left, 8=bottom-right).
  * @property {Player} turn        Whose move is next.
  * @property {Player | null} winner
+ * @property {number[] | null} winningLine  The three winning indices, else null.
  * @property {boolean} isDraw
  * @property {number} moveCount
  */
@@ -15,16 +16,34 @@
 export const X = "X";
 export const O = "O";
 
-const LINES = Object.freeze([
-  [0, 1, 2],
-  [3, 4, 5],
-  [6, 7, 8],
-  [0, 3, 6],
-  [1, 4, 7],
-  [2, 5, 8],
-  [0, 4, 8],
-  [2, 4, 6],
-]);
+/** The eight winning triples, row-major. */
+export const LINES = Object.freeze(
+  [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6],
+  ].map((line) => Object.freeze(line)),
+);
+
+/**
+ * First completed line on the board, if any.
+ * @param {Cell[]} board
+ * @returns {{ player: Player, line: number[] } | null}
+ */
+function findWin(board) {
+  for (const line of LINES) {
+    const [a, b, c] = line;
+    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+      return { player: board[a], line };
+    }
+  }
+  return null;
+}
 
 /** @returns {GameState} */
 export function createGame() {
@@ -32,6 +51,7 @@ export function createGame() {
     board: Array(9).fill(null),
     turn: X,
     winner: null,
+    winningLine: null,
     isDraw: false,
     moveCount: 0,
   };
@@ -43,13 +63,7 @@ export function createGame() {
  * @returns {Player | null}
  */
 export function winner(state) {
-  const b = state.board;
-  for (const [a, c, d] of LINES) {
-    if (b[a] && b[a] === b[c] && b[a] === b[d]) {
-      return b[a];
-    }
-  }
-  return null;
+  return findWin(state.board)?.player ?? null;
 }
 
 /**
@@ -109,13 +123,15 @@ export function move(state, cellIndex) {
     board: nextBoard,
     turn: state.turn === X ? O : X,
     winner: null,
+    winningLine: null,
     isDraw: false,
     moveCount: state.moveCount + 1,
   };
 
-  const w = winner(nextState);
-  if (w) {
-    nextState.winner = w;
+  const win = findWin(nextBoard);
+  if (win) {
+    nextState.winner = win.player;
+    nextState.winningLine = win.line;
   } else if (isDraw(nextState)) {
     nextState.isDraw = true;
   }

@@ -26,8 +26,8 @@
         </section>
 
         <section id="game-screen" class="screen hidden">
-            <div id="status" class="status">X to move</div>
-            <div id="board" class="board" role="grid" aria-label="Tic-tac-toe board">
+            <div id="status" class="status" role="status" aria-live="polite">X to move</div>
+            <div id="board" class="board" role="group" aria-label="Tic-tac-toe board">
                 <button class="cell" type="button" data-index="0" aria-label="Cell 1"></button>
                 <button class="cell" type="button" data-index="1" aria-label="Cell 2"></button>
                 <button class="cell" type="button" data-index="2" aria-label="Cell 3"></button>
@@ -40,6 +40,7 @@
             </div>
             <div class="controls">
                 <button id="btn-restart" type="button">Restart</button>
+                <button id="btn-menu" type="button">Menu</button>
             </div>
         </section>
     </div>

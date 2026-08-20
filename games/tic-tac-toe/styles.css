@@ -9,6 +9,7 @@
     --cell-bg: #2a2a2a;
     --cell-hover: #333;
     --cell-border: #444;
+    --win-bg: rgba(76, 175, 80, 0.28);
 }
 
 * {
@@ -133,6 +134,11 @@ h2 {
     color: var(--o-color);
 }
 
+.cell.win {
+    background-color: var(--win-bg);
+    border-color: var(--accent);
+}
+
 .controls {
     display: flex;
     gap: 10px;
@@ -160,13 +166,13 @@ button:active {
     transform: translateY(1px);
 }
 
-#btn-restart {
+#btn-menu {
     background-color: transparent;
     border: 1px solid var(--cell-border);
     color: var(--fg);
 }
 
-#btn-restart:hover {
+#btn-menu:hover {
     background-color: var(--cell-hover);
 }
 
